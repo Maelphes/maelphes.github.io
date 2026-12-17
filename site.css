@@ -1,15 +1,71 @@
-/* Fonts are self-hosted from ./fonts (SIL OFL 1.1, licence texts included). */
-@font-face { font-family: 'Alegreya'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/alegreya-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Alegreya'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/alegreya-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Alegreya'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/alegreya-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/alegreya-sans-v2.008-latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/alegreya-sans-v2.008-latin-500.woff2') format('woff2'); }
-@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/alegreya-sans-v2.008-latin-700.woff2') format('woff2'); }
+/* =========================================================================
+   maelphes.github.io: styles
+   Sections: 1 Fonts, 2 Colours and design tokens, 3 Base, 4 Top bar,
+             5 Page layout, 6 Link cards, 7 Footer, 8 Small screens
+   ========================================================================= */
 
-@font-face { font-family: 'Monaspace Argon'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/monaspace-argon-v1.400-regular.woff2') format('woff2'); }
+
+/* ---------- 1. Fonts ----------------------------------------------------
+   Self-hosted from ./fonts (SIL Open Font License 1.1; the licence texts
+   are kept next to the font files). */
+
+@font-face {
+  font-family: 'Alegreya';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/alegreya-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/alegreya-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/alegreya-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/alegreya-sans-v2.008-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/alegreya-sans-v2.008-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/alegreya-sans-v2.008-latin-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Monaspace Argon';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/monaspace-argon-v1.400-regular.woff2') format('woff2');
+}
+
+
+/* ---------- 2. Colours and design tokens --------------------------------
+   Light theme is the default. The dark values are set twice on purpose:
+   once for visitors whose system prefers dark (unless they picked light
+   with the toggle), and once for the toggle's explicit choice. */
 
 :root {
-  /* Layout: sticky top bar (Home, Work, Leisure), 900px content column, white cards on a pale page, as in uid-swap */
   --bg: #fafaf8;
   --card: #ffffff;
   --fg: #1f2328;
@@ -17,68 +73,353 @@
   --line: #d8dce0;
   --accent: #1f6feb;
   --accent-soft: #e8f0fd;
+
   --font-body: "Alegreya", Georgia, serif;
   --font-ui: "Alegreya Sans", system-ui, sans-serif;
   --font-mono: "Monaspace Argon", ui-monospace, Consolas, monospace;
+
+  --radius: 8px;
+  --content-width: 900px;
+
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #12151a; --card: #1a1f26; --fg: #e6e8ea; --muted: #9aa4af;
-    --line: #2f3640; --accent: #58a6ff; --accent-soft: #1b2a40; color-scheme: dark;
+    --bg: #12151a;
+    --card: #1a1f26;
+    --fg: #e6e8ea;
+    --muted: #9aa4af;
+    --line: #2f3640;
+    --accent: #58a6ff;
+    --accent-soft: #1b2a40;
+    color-scheme: dark;
   }
 }
+
 :root[data-theme="dark"] {
-  --bg: #12151a; --card: #1a1f26; --fg: #e6e8ea; --muted: #9aa4af;
-  --line: #2f3640; --accent: #58a6ff; --accent-soft: #1b2a40; color-scheme: dark;
+  --bg: #12151a;
+  --card: #1a1f26;
+  --fg: #e6e8ea;
+  --muted: #9aa4af;
+  --line: #2f3640;
+  --accent: #58a6ff;
+  --accent-soft: #1b2a40;
+  color-scheme: dark;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.19rem/1.55 var(--font-body); }
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
-.topbar .in { max-width: 900px; margin: 0 auto; padding: 0 1rem; min-height: 3.4rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-.brand { font-family: var(--font-ui); font-weight: 700; color: var(--fg); text-decoration: none; font-size: 1.1rem; display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
-.brand i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); display: inline-block; }
-.topbar nav { display: flex; gap: .25rem; margin-left: auto; align-items: center; flex-wrap: wrap; }
-.topbar nav a { font-family: var(--font-ui); color: var(--muted); text-decoration: none; padding: .4rem .75rem; border-radius: 6px; font-size: 1.05rem; }
-.topbar nav a:hover { color: var(--fg); background: var(--accent-soft); }
-.topbar nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
-#theme { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: .3rem .6rem; font-family: var(--font-ui); font-size: .95rem; cursor: pointer; margin-left: .5rem; }
-#theme:hover { color: var(--fg); border-color: var(--accent); }
 
-main { max-width: 900px; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
-h1 { font-family: var(--font-ui); font-weight: 700; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance; }
-h2 { font-family: var(--font-ui); font-weight: 700; font-size: 1.5rem; margin: 2.5rem 0 .25rem; text-wrap: balance; }
-h3 { font: 400 .78rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 2rem 0 .75rem; }
-.lede { color: var(--muted); max-width: 40rem; margin: 0 0 1rem; }
-.sub { color: var(--muted); margin: 0 0 1rem; font-size: 1.05rem; }
+/* ---------- 3. Base ----------------------------------------------------- */
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
-.card { display: flex; flex-direction: column; gap: .35rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; color: inherit; text-decoration: none; }
-a.card:hover { border-color: var(--accent); }
-a.card:hover .t { color: var(--accent); }
-.t { font-family: var(--font-ui); font-weight: 700; font-size: 1.1rem; }
-.d { color: var(--muted); font-size: 1rem; line-height: 1.4; flex: 1; }
-.u { font: 400 .75rem var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
-.tag { align-self: flex-start; font: 400 .7rem var(--font-mono); color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: .1rem .45rem; }
+* {
+  box-sizing: border-box;
+}
 
-.hero { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem 1.5rem; }
-.hero .lede { margin-bottom: 0; }
-.row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-.btn { display: inline-block; text-decoration: none; font-family: var(--font-ui); font-size: 1.05rem; font-weight: 500; padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
-.btn:hover { border-color: var(--accent); color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { color: #fff; opacity: .9; }
+html {
+  scroll-behavior: smooth;
+}
 
-.list { display: flex; flex-direction: column; gap: .6rem; }
-.list .card { flex-direction: row; align-items: baseline; gap: .25rem 1rem; flex-wrap: wrap; padding: .8rem 1rem; }
-.list .t { flex: 0 0 13rem; }
-.list .d { flex: 1 1 14rem; }
-.list .u { flex: 0 0 auto; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.19rem/1.55 var(--font-body);
+}
 
-footer { max-width: 900px; margin: 0 auto; padding: 1.25rem 1rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--font-ui); font-size: .95rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-@media (max-width: 36rem) { .list .t, .list .d, .list .u { flex-basis: 100%; } .topbar nav { margin-left: 0; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lists are only used for structure here, so drop the bullets. */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Visible only when focused by keyboard: jumps past the navigation. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: .5rem .9rem;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  z-index: 20;
+}
+
+.skip-link:focus {
+  top: .5rem;
+}
+
+
+/* ---------- 4. Top bar --------------------------------------------------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: var(--content-width);
+  min-height: 3.4rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem 0;
+  color: var(--fg);
+  font: 700 1.1rem var(--font-ui);
+  text-decoration: none;
+}
+
+.brand-dot {
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  margin-left: auto;
+}
+
+.main-nav a {
+  padding: .4rem .75rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font: 400 1.05rem var(--font-ui);
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+/* The page you are on. Set with aria-current="page" in the HTML. */
+.main-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.theme-toggle {
+  margin-left: .5rem;
+  padding: .3rem .6rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font: 400 .95rem var(--font-ui);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+
+/* ---------- 5. Page layout and headings ---------------------------------- */
+
+main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 2.5rem 1rem 3rem;
+}
+
+main > section + section {
+  margin-top: 2.5rem;
+}
+
+h1 {
+  margin: 0 0 .5rem;
+  font: 700 clamp(1.7rem, 5vw, 2.3rem)/1.15 var(--font-ui);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+/* Large heading that opens a section on the home page. */
+.section-title {
+  margin: 0 0 .25rem;
+  font: 700 1.5rem/1.3 var(--font-ui);
+  text-wrap: balance;
+}
+
+.section-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+/* Small monospaced label above a group of links (Work and Leisure pages). */
+.group-title {
+  margin: 0 0 .75rem;
+  color: var(--muted);
+  font: 400 .78rem var(--font-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* Intro box at the top of each page. */
+.intro {
+  padding: 1.75rem 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.lede {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. Link cards ------------------------------------------------
+   Every link is <li><a class="card"> with a title, description and the
+   address as small monospaced text. Two arrangements:
+   .card-grid  tiles side by side (home page)
+   .card-list  one wide row per link (Work and Leisure pages) */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card:hover .card-title {
+  color: var(--accent);
+}
+
+.card-title {
+  font: 700 1.1rem var(--font-ui);
+}
+
+.card-desc {
+  flex: 1;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.card-url {
+  color: var(--muted);
+  font: 400 .75rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.card-tag {
+  align-self: flex-start;
+  padding: .1rem .45rem;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  color: var(--accent);
+  font: 400 .7rem var(--font-mono);
+}
+
+/* Row arrangement: title | description | address on one line. */
+.card-list .card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1rem;
+  padding: .8rem 1rem;
+}
+
+.card-list .card-title {
+  flex: 0 0 13rem;
+}
+
+.card-list .card-desc {
+  flex: 1 1 14rem;
+}
+
+.card-list .card-url {
+  flex: 0 0 auto;
+}
+
+
+/* ---------- 7. Footer ---------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 .95rem var(--font-ui);
+}
+
+
+/* ---------- 8. Small screens and motion preferences ---------------------- */
+
+@media (max-width: 36rem) {
+  .main-nav {
+    margin-left: 0;
+  }
+
+  /* Stack title, description and address in the row cards. */
+  .card-list .card-title,
+  .card-list .card-desc,
+  .card-list .card-url {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,41 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>maelphes</title>
-<meta name="claude:search" content="A small multi-page personal website with a top navigation bar: home with web tools and profile links, a page of professional resources for literature research, and a page of leisure recommendations for Go, tin whistle and soldering. White cards on a pale background with a blue accent, light and dark themes.">
-<link rel="stylesheet" href="site.css">
-<script src="site.js"></script>
-</head>
-<body>
-<header class="topbar"><div class="in">
-<a class="brand" href="index.html"><i></i>maelphes</a>
-<nav aria-label="Main">
-<a href="index.html" aria-current="page">Home</a>
-<a href="work.html">Work</a>
-<a href="leisure.html">Leisure</a>
-<button id="theme" type="button" aria-label="Toggle colour theme">Dark</button>
-</nav></div></header>
-<main>
-<div class="hero">
-<h1>maelphes</h1>
-<p class="lede">Small tools I built and links I find useful, for work and for the hours after it.</p>
-</div>
-<h2 id="tools">My tools</h2>
-<p class="sub">Small web apps that run in the browser.</p>
-<div class="grid">
-<a class="card" href="https://maelphes.github.io/uid-swap/"><span class="tag">tool</span><span class="t">UID Swap</span><span class="d">Convert between DOI, PMID and PMCID in your browser. Paste a mixed list and get a table and a clean list.</span><span class="u">maelphes.github.io/uid-swap</span></a>
-<a class="card" href="https://maelphes.github.io/similar-pmids/"><span class="tag">tool</span><span class="t">Similar PMIDs</span><span class="d">Get PubMed's &ldquo;Similar articles&rdquo; for many seed PMIDs at once, as a list, CSV or ready-to-paste PubMed query.</span><span class="u">maelphes.github.io/similar-pmids</span></a>
-<a class="card" href="https://maelphes.github.io/syslitcom/"><span class="tag">book</span><span class="t">SysLit Compendium</span><span class="d">A compendium of databases, technical terms, tools and methods for systematic literature searching.</span><span class="u">maelphes.github.io/syslitcom</span></a>
-</div>
-<h2>Elsewhere</h2>
-<div class="grid">
-<a class="card" href="https://orcid.org/0000-0001-5978-5226"><span class="t">ORCID</span><span class="d">Publications and research identifier.</span><span class="u">orcid.org/0000-0001-5978-5226</span></a>
-<a class="card" href="https://github.com/Maelphes"><span class="t">GitHub</span><span class="d">Source code of the tools above.</span><span class="u">github.com/Maelphes</span></a>
-</div>
-</main>
-<footer><span>Links open other sites. Last updated December 2026.</span><span>maelphes.github.io</span></footer>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>maelphes</title>
+    <meta name="description" content="Small web tools and a hand-picked collection of useful links for work and leisure.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231f6feb'/%3E%3C/svg%3E">
 
-</body>
+    <!-- Styles. site.js is loaded here, not at the end of the body, so a saved
+         light/dark choice is applied before the first paint (no flash). -->
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <!-- ===== Top bar: site name, navigation, theme toggle ===== -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-dot"></span>maelphes
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="work.html">Work</a>
+          <a href="leisure.html">Leisure</a>
+          <button id="theme" class="theme-toggle" type="button" aria-label="Toggle colour theme">Dark</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main id="content">
+      <!-- Intro -->
+      <section class="intro">
+        <h1>maelphes</h1>
+        <p class="lede">Small tools I built and links I find useful, for work and for the hours after it.</p>
+      </section>
+
+      <!-- My tools: the web apps and the book, one card each. Copy a <li> to add one. -->
+      <section id="tools">
+        <h2 class="section-title">My tools</h2>
+        <p class="section-note">Small web apps that run in the browser.</p>
+        <ul class="card-grid">
+          <li>
+            <a class="card" href="https://maelphes.github.io/uid-swap/">
+              <span class="card-tag">tool</span>
+              <span class="card-title">UID Swap</span>
+              <span class="card-desc">Convert between DOI, PMID and PMCID in your browser. Paste a mixed list and get a table and a clean list.</span>
+              <span class="card-url">maelphes.github.io/uid-swap</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://maelphes.github.io/similar-pmids/">
+              <span class="card-tag">tool</span>
+              <span class="card-title">Similar PMIDs</span>
+              <span class="card-desc">Get PubMed's &ldquo;Similar articles&rdquo; for many seed PMIDs at once, as a list, CSV or ready-to-paste PubMed query.</span>
+              <span class="card-url">maelphes.github.io/similar-pmids</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://maelphes.github.io/syslitcom/">
+              <span class="card-tag">book</span>
+              <span class="card-title">SysLit Compendium</span>
+              <span class="card-desc">A compendium of databases, technical terms, tools and methods for systematic literature searching.</span>
+              <span class="card-url">maelphes.github.io/syslitcom</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Elsewhere: profiles on other sites -->
+      <section id="elsewhere">
+        <h2 class="section-title">Elsewhere</h2>
+        <ul class="card-grid">
+          <li>
+            <a class="card" href="https://orcid.org/0000-0001-5978-5226">
+              <span class="card-title">ORCID</span>
+              <span class="card-desc">Publications and research identifier.</span>
+              <span class="card-url">orcid.org/0000-0001-5978-5226</span>
+            </a>
+          </li>
+          <li>
+            <a class="card" href="https://github.com/Maelphes">
+              <span class="card-title">GitHub</span>
+              <span class="card-desc">Source code of the tools above.</span>
+              <span class="card-url">github.com/Maelphes</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <span>Links open other sites. Last updated December 2026.</span>
+      <span>maelphes.github.io</span>
+    </footer>
+  </body>
 </html>
